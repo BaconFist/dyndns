@@ -11,7 +11,7 @@ use Baconfist\Dyndns\Support\Ip;
  * Builds registrar NS instructions for an authoritative zone.
  *
  * Prefer an out-of-zone nameserver (e.g. ns1.example.com). If the NS name sits
- * inside the parent zone (in-bailiwick), Glue A/AAAA at the parent is mandatory.
+ * inside the parent zone, a normal A/AAAA for that same host is mandatory.
  */
 final class DelegationGuide
 {
@@ -87,14 +87,15 @@ final class DelegationGuide
             }
             $glueHint = $parts !== []
                 ? sprintf(
-                    'Required Glue in %s (NS name is inside this zone): %s. Without Glue, resolvers cannot find the nameserver IP.',
+                    'In %s also create a normal A/AAAA record for the same host as the nameserver: %s. (DNS panels rarely call this “glue” — it is just an A record. Without it, the internet cannot find the IP of %s.)',
                     $panelZone,
                     implode('; ', $parts),
+                    $ns,
                 )
                 : sprintf(
-                    'Required: add Glue A/AAAA for %s in %s (same IP as this server). Without Glue, resolvers cannot find the nameserver IP.',
-                    $ns,
+                    'In %s also create a normal A (and optional AAAA) record for host matching %s, pointing to this server’s public IP. Without that A record, the internet cannot find the nameserver IP.',
                     $panelZone,
+                    $ns,
                 );
 
             if ($v4 !== '') {
@@ -133,7 +134,10 @@ final class DelegationGuide
             $nsHost,
             $ns . '.',
             $glueHost !== null
-                ? ' — and Glue A/AAAA for that nameserver name (required, otherwise DNS has no IP)'
+                ? sprintf(
+                    '. Also create a normal A record: host “%s” → this server’s IPv4 (required — otherwise nobody can resolve the nameserver)',
+                    $glueHost,
+                )
                 : '',
         );
 

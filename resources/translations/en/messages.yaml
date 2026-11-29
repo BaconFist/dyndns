@@ -90,7 +90,7 @@ domain:
   record_deleted: DNS record deleted
   record_confirm_delete: Delete this DNS record?
   dns_step_open: 'Open DNS / nameserver settings for %parent% at your registrar.'
-  dns_step_create: Create the A (glue) and NS records from the table — Host/Name is the left label only. For a whole domain, the NS row is often under “Nameservers” / “Glue”.
+  dns_step_create: Create the NS and A/AAAA records from the table — Host/Name is the left label only. At most registrars “glue” just means a normal A record for the same host.
   dns_step_check: Click “Check DNS” to see which public resolvers already see the new data.
   dns_host_hint: 'Host/Name is usually only the left label (e.g. ns1 or dd), not the full domain. Some panels want a trailing dot on the NS value.'
   dns_no_static: Do not create static A/AAAA for your DynDNS hostnames at the registrar — this server answers those after updates.
@@ -98,7 +98,7 @@ domain:
   dns_check_details: Per-resolver details
   dns_check_ok: All required DNS records look correct
   dns_check_fail: At least one DNS record is missing or wrong — see the table
-  dns_check_skip: Cannot check yet — set Nameserver hostname (and Public DNS IPv4 for the glue check) under Settings → DNS
+  dns_check_skip: Cannot check yet — set Nameserver hostname (and Public DNS IPv4 for the A check) under Settings → DNS
   edit: Edit domain
   confirm_delete: Delete this domain and all of its hosts?
   no_hosts: No hosts under this domain yet. Create one under
@@ -183,9 +183,9 @@ settings_fields:
   nameserver: Nameserver hostname
   nameserver_help: FQDN of this DNS service. NS target for allowed zones.
   public_ip: Public DNS IPv4
-  public_ip_help: Public IPv4 that receives UDP/TCP 53. Used as glue A when the NS name is in-bailiwick.
+  public_ip_help: Public IPv4 that receives UDP/TCP 53. Used as the A record for the nameserver host at your registrar.
   public_ipv6: Public DNS IPv6
-  public_ipv6_help: Optional public IPv6 for glue AAAA when the NS name is in-bailiwick.
+  public_ipv6_help: Optional public IPv6. Used as the AAAA record for the nameserver host at your registrar.
   check_resolvers: DNS check resolvers
   check_resolvers_help: One IPv4/IPv6 per line (e.g. 8.8.8.8). Used by “Check DNS” on domain and host pages.
   trust_forwarded: Trust X-Forwarded-For

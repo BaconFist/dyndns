@@ -34,7 +34,7 @@ For a public nameserver:
 3. Open firewall UDP+TCP 53 to this host
 4. In **Settings → DNS** set:
    - **Nameserver hostname** — e.g. `ns1.example.com`
-   - **Public DNS IPv4** — the public IP that receives port 53 (glue record + DNS check)
+   - **Public DNS IPv4** — the public IP that receives port 53 (A record at the registrar + DNS check)
 
 ## 4. Mail (password reset)
 
@@ -66,6 +66,6 @@ In **Settings → Mail**:
 - [ ] `APP_URL` matches the public HTTPS URL
 - [ ] Admin password changed
 - [ ] Nameserver hostname + public IP set
-- [ ] NS + glue OK via domain page “Check DNS”
+- [ ] NS + A for the nameserver host OK via domain page “Check DNS”
 - [ ] Port 53 reachable from the internet (if authoritative)
 - [ ] Mail test succeeds before relying on password reset

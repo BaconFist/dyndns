@@ -911,7 +911,7 @@ final class ApiRouter
             $warnings[] = $detectError;
         }
         if ($ip === '' && $ip6 === '') {
-            $warnings[] = 'Could not detect public IPs automatically — glue records may be incomplete until detection works from this host.';
+            $warnings[] = 'Could not detect public IPs automatically — set them manually if your registrar needs an A/AAAA for the nameserver host.';
         }
 
         $this->settings->set('dns.nameserver_hostname', $ns);

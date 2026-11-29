@@ -17,6 +17,9 @@ type Guide = {
   nameserver: string
   instruction: string
   glue_needed: boolean
+  glue_host?: string | null
+  ns_host: string
+  nameserver: string
   glue_hint?: string
   records: GuideRecord[]
 }
@@ -283,7 +286,22 @@ onMounted(async () => {
 
           <p v-if="!g.nameserver" class="alert alert-warn">{{ t('domain.need_ns_admin') }}</p>
           <template v-else>
-            <p class="rounded-md bg-slate-50 px-2.5 py-1.5 font-mono text-sm dark:bg-slate-950">{{ g.instruction }}</p>
+            <p class="rounded-md bg-slate-50 px-2.5 py-1.5 text-sm dark:bg-slate-950">
+              {{
+                g.glue_needed
+                  ? t('domain.ns_instruction_with_a', {
+                      parent: g.parent_label,
+                      host: g.ns_host,
+                      ns: g.nameserver,
+                      a_host: g.glue_host || g.ns_host,
+                    })
+                  : t('domain.ns_instruction', {
+                      parent: g.parent_label,
+                      host: g.ns_host,
+                      ns: g.nameserver,
+                    })
+              }}
+            </p>
             <p class="text-xs text-slate-500">{{ t('domain.one_ns_covers') }}</p>
             <p class="text-xs text-slate-500">{{ t('domain.ns_propagation_hint') }}</p>
             <div class="overflow-x-auto">
@@ -306,7 +324,6 @@ onMounted(async () => {
                 </tbody>
               </table>
             </div>
-            <p v-if="g.glue_hint" class="text-xs text-slate-500">{{ g.glue_hint }}</p>
 
             <div class="space-y-2">
               <button

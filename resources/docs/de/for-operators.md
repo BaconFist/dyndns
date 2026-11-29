@@ -34,7 +34,7 @@ Für einen öffentlichen Nameserver:
 3. Firewall UDP+TCP 53 öffnen
 4. Unter **Einstellungen → DNS**:
    - **Nameserver-Hostname** — z. B. `ns1.example.com`
-   - **Öffentliche DNS-IPv4** — öffentliche IP, die Port 53 empfängt (für Glue-Eintrag und DNS-Prüfung)
+   - **Öffentliche DNS-IPv4** — öffentliche IP, die Port 53 empfängt (für den A-Eintrag beim Registrar und DNS-Prüfung)
 
 ## 4. Mail (Passwort vergessen)
 
@@ -66,6 +66,6 @@ Unter **Einstellungen → Mail**:
 - [ ] `APP_URL` = öffentliche HTTPS-URL
 - [ ] Admin-Passwort geändert
 - [ ] Nameserver-Hostname + öffentliche IP gesetzt
-- [ ] NS + Glue beim Registrar
+- [ ] NS + A (für den Nameserver-Host) beim Registrar
 - [ ] Port 53 erreichbar (wenn authoritativ)
 - [ ] Mail-Test ok vor Passwort-Reset

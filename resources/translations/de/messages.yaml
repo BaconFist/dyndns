@@ -90,7 +90,7 @@ domain:
   record_deleted: DNS-Eintrag gelöscht
   record_confirm_delete: Diesen DNS-Eintrag löschen?
   dns_step_open: 'Beim Registrar DNS-/Nameserver-Einstellungen für %parent% öffnen.'
-  dns_step_create: Die A- (Glue) und NS-Einträge aus der Tabelle anlegen — Host/Name ist nur das linke Label. Bei einer ganzen Domain oft unter „Nameserver“ / „Glue“.
+  dns_step_create: Die NS- und A-/AAAA-Einträge aus der Tabelle anlegen — Host/Name ist nur das linke Label. „Glue“ bedeutet bei den meisten Anbietern einfach einen normalen A-Eintrag für denselben Host.
   dns_step_check: Auf „DNS prüfen“ klicken — dann siehst du, welche öffentlichen Resolver die neuen Daten schon haben.
   dns_host_hint: 'Host/Name ist meist nur das linke Label (z. B. ns1 oder dd), nicht die volle Domain. Manche Panels wollen beim NS-Wert einen Punkt am Ende.'
   dns_no_static: Keine festen A/AAAA für deine DynDNS-Hostnamen beim Registrar anlegen — die beantwortet dieser Server nach Updates.
@@ -98,7 +98,7 @@ domain:
   dns_check_details: Details pro Resolver
   dns_check_ok: Alle erforderlichen DNS-Einträge sehen korrekt aus
   dns_check_fail: Mindestens ein DNS-Eintrag fehlt oder stimmt nicht — siehe Tabelle
-  dns_check_skip: Prüfung noch nicht möglich — unter Einstellungen → DNS Nameserver-Hostname (und öffentliche IPv4 für den Glue-Check) setzen
+  dns_check_skip: Prüfung noch nicht möglich — unter Einstellungen → DNS Nameserver-Hostname (und öffentliche IPv4 für den A-Check) setzen
   edit: Domain bearbeiten
   confirm_delete: Diese Domain und alle zugehörigen Hosts löschen?
   no_hosts: Noch keine Hosts unter dieser Domain. Anlegen unter
@@ -183,9 +183,9 @@ settings_fields:
   nameserver: Nameserver-Hostname
   nameserver_help: FQDN dieses DNS-Dienstes. NS-Ziel für erlaubte Zonen.
   public_ip: Öffentliche DNS-IPv4
-  public_ip_help: Öffentliche IPv4 mit UDP/TCP 53. Glue-A, wenn der NS-Name in der Parent-Zone liegt.
+  public_ip_help: Öffentliche IPv4 mit UDP/TCP 53. Wird als A-Eintrag für den Nameserver-Host beim Registrar genutzt.
   public_ipv6: Öffentliche DNS-IPv6
-  public_ipv6_help: Optional öffentliche IPv6 für Glue-AAAA, wenn der NS-Name in der Parent-Zone liegt.
+  public_ipv6_help: Optional öffentliche IPv6. Wird als AAAA-Eintrag für den Nameserver-Host beim Registrar genutzt.
   check_resolvers: DNS-Prüf-Resolver
   check_resolvers_help: Eine IPv4/IPv6 pro Zeile (z. B. 8.8.8.8). Für „DNS prüfen“ auf Domain- und Host-Seiten.
   trust_forwarded: X-Forwarded-For vertrauen
