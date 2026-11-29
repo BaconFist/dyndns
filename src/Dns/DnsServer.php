@@ -6,6 +6,7 @@ namespace Baconfist\Dyndns\Dns;
 
 use Baconfist\Dyndns\Database\Database;
 use Baconfist\Dyndns\Support\Hostname;
+use Baconfist\Dyndns\Support\Ip;
 use Psr\Log\LoggerInterface;
 use React\Datagram\Factory as DatagramFactory;
 use React\Datagram\Socket as DatagramSocket;
@@ -121,6 +122,9 @@ final class DnsServer
                     ];
                 }
             }
+
+            // A/AAAA for zone apex and in-bailiwick nameserver (UI + glue targets)
+            $this->appendServerAddressAnswers($answers, $nameKnown, $name, $type, $ttl, $zone, $nameserver);
 
             // DynDNS A/AAAA: domain row whose pattern equals the queried name
             $dyn = $this->db->fetchAll(
@@ -290,6 +294,62 @@ final class DnsServer
                 max(60, $ttl),
             ),
         ];
+    }
+
+    /**
+     * Publish the server's public addresses for the zone apex and NS hostname.
+     * Without this, in-bailiwick NS (e.g. dd.example.com NS dd.example.com) has no A target.
+     *
+     * @param list<array{name:string,type:int,class:int,ttl:int,rdata:string}> $answers
+     */
+    private function appendServerAddressAnswers(
+        array &$answers,
+        bool &$nameKnown,
+        string $name,
+        int $type,
+        int $ttl,
+        string $zone,
+        string $nameserver,
+    ): void {
+        $serve = $name === $zone
+            || ($nameserver !== '' && $name === $nameserver);
+        if (!$serve) {
+            return;
+        }
+
+        $publicV4 = trim((string) ($this->setting('dns.public_ip') ?? ''));
+        $publicV6 = trim((string) ($this->setting('dns.public_ipv6') ?? ''));
+        $added = false;
+
+        if (($type === DnsPacket::TYPE_A || $type === DnsPacket::TYPE_ANY) && $publicV4 !== '' && Ip::isValidV4($publicV4)) {
+            $rdata = DnsPacket::rdataA($publicV4);
+            if ($rdata !== '') {
+                $answers[] = [
+                    'name' => $name,
+                    'type' => DnsPacket::TYPE_A,
+                    'class' => 1,
+                    'ttl' => max(60, $ttl),
+                    'rdata' => $rdata,
+                ];
+                $added = true;
+            }
+        }
+        if (($type === DnsPacket::TYPE_AAAA || $type === DnsPacket::TYPE_ANY) && $publicV6 !== '' && Ip::isValidV6($publicV6)) {
+            $rdata = DnsPacket::rdataAaaa($publicV6);
+            if ($rdata !== '') {
+                $answers[] = [
+                    'name' => $name,
+                    'type' => DnsPacket::TYPE_AAAA,
+                    'class' => 1,
+                    'ttl' => max(60, $ttl),
+                    'rdata' => $rdata,
+                ];
+                $added = true;
+            }
+        }
+        if ($added) {
+            $nameKnown = true;
+        }
     }
 
     /**

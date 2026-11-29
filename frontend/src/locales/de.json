@@ -106,7 +106,7 @@
     "public_ipv6": "Öffentliche IPv6",
     "public_ipv6_help": "Statische IPv6 dieses Servers für Glue-AAAA.",
     "need_ns_admin": "Oben den FQDN dieses DynDNS-Servers speichern — danach erscheint die NS-Anleitung.",
-    "one_ns_covers": "Nur der NS-Eintrag ist nötig. Glue-A/AAAA nur, falls der Nameserver-Hostname noch nicht auflösbar ist.",
+    "one_ns_covers": "Besser: Nameserver außerhalb der Zone (z. B. ns1.joewin.de mit A-Eintrag). Wenn der NS-Name in der Parent-Zone liegt (z. B. dd.joewin.de), sind Glue-A/AAAA Pflicht — sonst finden Resolver keine IP.",
     "ns_propagation_hint": "Nach dem Setzen am Registrar kann die NS-Delegation Minuten bis Stunden brauchen, bis öffentliche Resolver sie sehen.",
     "zone_label": "Zone",
     "in_zone": "in Zone",

@@ -10,9 +10,8 @@ use Baconfist\Dyndns\Support\Ip;
 /**
  * Builds registrar NS instructions for an authoritative zone.
  *
- * Only the NS record is required at the parent. Glue A/AAAA is optional when
- * the nameserver hostname is already publicly resolvable (typical when the
- * DynDNS UI itself is reachable on that host).
+ * Prefer an out-of-zone nameserver (e.g. ns1.example.com). If the NS name sits
+ * inside the parent zone (in-bailiwick), Glue A/AAAA at the parent is mandatory.
  */
 final class DelegationGuide
 {
@@ -76,37 +75,66 @@ final class DelegationGuide
         ]];
 
         $glueHint = '';
+        $v4 = $this->sanitizePublicV4($publicIpv4);
+        $v6 = $this->sanitizePublicV6($publicIpv6);
         if ($glueHost !== null) {
             $parts = [];
-            $v4 = $this->sanitizePublicV4($publicIpv4);
-            $v6 = $this->sanitizePublicV6($publicIpv6);
             if ($v4 !== '') {
-                $parts[] = 'A ' . $glueHost . ' ' . $v4;
+                $parts[] = 'A ' . $glueHost . ' → ' . $v4;
             }
             if ($v6 !== '') {
-                $parts[] = 'AAAA ' . $glueHost . ' ' . $v6;
+                $parts[] = 'AAAA ' . $glueHost . ' → ' . $v6;
             }
-            if ($parts !== []) {
-                $glueHint = sprintf(
-                    'Only if %s is not already resolvable, also add in %s: %s',
-                    $ns,
+            $glueHint = $parts !== []
+                ? sprintf(
+                    'Required Glue in %s (NS name is inside this zone): %s. Without Glue, resolvers cannot find the nameserver IP.',
                     $panelZone,
                     implode('; ', $parts),
-                );
-            } else {
-                $glueHint = sprintf(
-                    'Only if %s is not already resolvable, add A/AAAA for it in %s.',
+                )
+                : sprintf(
+                    'Required: add Glue A/AAAA for %s in %s (same IP as this server). Without Glue, resolvers cannot find the nameserver IP.',
                     $ns,
                     $panelZone,
                 );
+
+            if ($v4 !== '') {
+                $records[] = [
+                    'id' => 'glue-a',
+                    'step' => 2,
+                    'type' => 'A',
+                    'host' => $glueHost,
+                    'value' => $v4,
+                    'ttl' => (string) max(300, $ttl),
+                    'check_name' => $ns,
+                    'expected' => $v4,
+                    'checkable' => true,
+                    'note' => 'glue',
+                ];
+            }
+            if ($v6 !== '') {
+                $records[] = [
+                    'id' => 'glue-aaaa',
+                    'step' => 2,
+                    'type' => 'AAAA',
+                    'host' => $glueHost,
+                    'value' => $v6,
+                    'ttl' => (string) max(300, $ttl),
+                    'check_name' => $ns,
+                    'expected' => $v6,
+                    'checkable' => true,
+                    'note' => 'glue',
+                ];
             }
         }
 
         $instruction = sprintf(
-            'In the DNS settings of %s, create: %s NS %s',
+            'In the DNS settings of %s, create: %s NS %s%s',
             $panelZone,
             $nsHost,
             $ns . '.',
+            $glueHost !== null
+                ? ' — and Glue A/AAAA for that nameserver name (required, otherwise DNS has no IP)'
+                : '',
         );
 
         return [
