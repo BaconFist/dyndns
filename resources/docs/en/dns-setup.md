@@ -15,6 +15,7 @@ Dynamic A/AAAA for hostnames are **not** created at the registrar; this server a
 
 ## Operator checklist
 
-- Compose: `DNS_PUBLISH_PORT=53` (public NS delegation needs port 53)
+- Compose: `DNS_BIND_IP=<public server IP>` and `DNS_PUBLISH_PORT=53`
+  (bind only on that address, not `127.0.0.1`; IP must appear in `ip -4 addr`)
 - Firewall/NAT: UDP+TCP 53 to the Docker host
 - Direct test: `dig @YOUR_IP home.dd.example.com A`

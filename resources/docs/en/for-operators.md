@@ -29,8 +29,8 @@ The container listens on DNS **53** internally. Compose publishes it to host por
 
 For a public nameserver:
 
-1. Keep `DNS_PUBLISH_PORT=53` (or omit it)
-2. Ensure nothing else binds host UDP/TCP 53
+1. Set `DNS_BIND_IP` to the public server IP (`ip -4 addr`), keep `DNS_PUBLISH_PORT=53`
+2. Ensure nothing else binds host UDP/TCP 53 (disable `systemd-resolved` stub if needed)
 3. Open firewall UDP+TCP 53 to this host
 4. In **Settings → DNS** set:
    - **Nameserver hostname** — e.g. `ns1.example.com`

@@ -29,8 +29,8 @@ Der Container lauscht intern auf DNS **53**. Compose mappt auf Host-Port `DNS_PU
 
 Für einen öffentlichen Nameserver:
 
-1. `DNS_PUBLISH_PORT=53` belassen (oder weglassen)
-2. Sicherstellen, dass nichts anderes Host-UDP/TCP 53 belegt
+1. `DNS_BIND_IP` auf die öffentliche Server-IP setzen (`ip -4 addr`), `DNS_PUBLISH_PORT=53`
+2. Sicherstellen, dass nichts anderes Host-UDP/TCP 53 belegt (`systemd-resolved` Stub ggf. aus)
 3. Firewall UDP+TCP 53 öffnen
 4. Unter **Einstellungen → DNS**:
    - **Nameserver-Hostname** — z. B. `ns1.example.com`

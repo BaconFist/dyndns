@@ -19,12 +19,12 @@ services:
       # Host-Port links ist konfigurierbar über HTTP_PUBLISH_PORT in .env
       - "${HTTP_PUBLISH_PORT:-8080}:8080"
 
-      # Authoritativer DNS-Server (A/AAAA aus der Datenbank)
-      # Default 53: öffentliche Resolver/NS-Delegation sprechen nur Port 53 an.
-      # Anderer Host-Port (z. B. 1053) nur zum lokalen Testen mit dig -p … —
-      # für echtes DynDNS im Internet muss es 53 bleiben (Firewall/NAT beachten).
-      - "${DNS_PUBLISH_PORT:-53}:53/udp"
-      - "${DNS_PUBLISH_PORT:-53}:53/tcp"
+      # Authoritative DNS (A/AAAA from DB). Bind to the server's public IP so
+      # localhost/127.0.0.1 is not captured (avoids resolv.conf / stub conflicts).
+      # DNS_BIND_IP = address from `ip -4 addr` (must exist on an interface).
+      # DNS_PUBLISH_PORT = 53 for real NS delegation; other ports only for dig -p tests.
+      - "${DNS_BIND_IP:-0.0.0.0}:${DNS_PUBLISH_PORT:-53}:53/udp"
+      - "${DNS_BIND_IP:-0.0.0.0}:${DNS_PUBLISH_PORT:-53}:53/tcp"
 
     environment:
       # --- Anwendung ---

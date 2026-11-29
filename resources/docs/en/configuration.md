@@ -13,7 +13,7 @@ See comments in `docker-compose.yml` and `.env.example` for each variable:
 - `APP_URL`, `APP_SECRET`, `APP_ENV`
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD` (bootstrap only; `ADMIN_PASSWORD` must be a bcrypt hash — see Getting started)
 - `DEFAULT_LOCALE`, `LOG_LEVEL`, `TZ`
-- `HTTP_PUBLISH_PORT`, `DNS_PUBLISH_PORT`
+- `HTTP_PUBLISH_PORT`, `DNS_BIND_IP`, `DNS_PUBLISH_PORT`
 
 ## Web UI settings
 

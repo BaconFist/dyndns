@@ -13,7 +13,7 @@ Kommentare in `docker-compose.yml` und `.env.example` erklären jede Variable:
 - `APP_URL`, `APP_SECRET`, `APP_ENV`
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD` (nur Bootstrap; `ADMIN_PASSWORD` = bcrypt-Hash, kein Klartext — siehe Getting Started)
 - `DEFAULT_LOCALE`, `LOG_LEVEL`, `TZ`
-- `HTTP_PUBLISH_PORT`, `DNS_PUBLISH_PORT`
+- `HTTP_PUBLISH_PORT`, `DNS_BIND_IP`, `DNS_PUBLISH_PORT`
 
 ## Web-UI-Einstellungen
 

@@ -15,6 +15,7 @@ Dynamische A/AAAA für Hostnamen kommen **nicht** vom Registrar, sondern von die
 
 ## Infrastruktur (Betreiber)
 
-- Compose: `DNS_PUBLISH_PORT=53` (öffentliche NS-Delegation braucht Port 53)
+- Compose: `DNS_BIND_IP=<öffentliche Server-IP>` und `DNS_PUBLISH_PORT=53`
+  (nur an der Server-IP binden, nicht an `127.0.0.1`; IP muss in `ip -4 addr` stehen)
 - Firewall/NAT: UDP+TCP 53 auf den Docker-Host
 - Test gegen den Server selbst: `dig @DEINE_IP home.dd.example.com A`
