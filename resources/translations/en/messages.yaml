@@ -1,0 +1,286 @@
+nav:
+  dashboard: Dashboard
+  domains: Domains
+  hosts: Hosts
+  profile: Profile
+  users: Users
+  settings: Settings
+  mail_templates: E-mail templates
+  translations: Translations
+  docs: Documentation
+  logout: Log out
+  language: Language
+
+auth:
+  login_title: Sign in
+  login_lede: Manage your DynDNS domains, hosts and update credentials.
+  totp_title: Two-factor authentication
+  totp_lede: Enter the 6-digit code from your authenticator app.
+  totp_code: Authentication code
+  totp_invalid: Invalid authentication code — try again
+  email: E-mail
+  password: Password
+  new_password: New password
+  sign_in: Sign in
+  forgot_link: Forgot password?
+  forgot_title: Reset password
+  forgot_lede: We will e-mail a reset link if mail is configured and the account exists.
+  forgot_sent: If the account exists and mail works, a reset link was sent.
+  send_reset: Send reset link
+  back_login: Back to sign in
+  reset_title: Choose a new password
+  reset_lede: Pick a strong passphrase with at least 8 characters.
+  save_password: Save password
+  reset_ok: Password updated. You can sign in now.
+
+error:
+  help: help
+
+dashboard:
+  lede: Live overview of updates, host health and recent activity.
+  domains: Domains
+  hosts: Hosts
+  updates_24h: Updates (24h)
+  errors_24h: Errors (24h)
+  users: Users
+  recent: Recent updates
+  recent_help: Includes failed attempts (e.g. bad token). Those do not create hosts.
+  no_updates: No updates recorded yet.
+  stale: Stale hosts
+  stale_help: Registered hosts without a successful update in the last 7 days.
+  no_stale: All registered hosts look fresh.
+  no_hosts_yet: No hosts registered yet — create a domain/host or send a successful update.
+  never: never
+  chart_title: Updates per day (14 days)
+
+domain:
+  lede: Patterns decide which hostnames clients may register and update.
+  create: Create domain
+  create_help: Use *.example.com for all subdomains, or an exact FQDN for a single host.
+  pattern: Pattern
+  pattern_help: Examples — *.example.com · *.dd.example.com · vpn.example.com
+  description: Description
+  description_ph: Optional note for yourself
+  create_btn: Create domain
+  list: Your domains
+  empty: No domains yet. Create a wildcard pattern to get started.
+  hosts: Hosts
+  created: 'Domain %pattern% created'
+  updated: Domain saved
+  deleted: Domain deleted
+  detail_lede: First delegate the zone to this server, then manage MX/TXT/SPF/DMARC and DynDNS hosts here.
+  delegation_title: Delegation at your registrar
+  dns_records: Required DNS records
+  dns_records_intro: 'At your registrar for %parent%, create exactly these two records so %zone% is served by this DynDNS server.'
+  dns_need_ns: This DynDNS server does not have a DNS name yet
+  dns_need_ns_help: An admin must set nameserver hostname and public IPv4.
+  dns_need_ns_plain: So the world knows where to send DNS queries for this zone, this server needs a hostname (e.g. ns1.example.com) and the public IPv4 where port 53 is reachable.
+  nameserver_plain_help: The hostname of this DynDNS DNS server (not your mail domain).
+  public_ip_plain_help: Public IPv4 of this server / Docker host with port 53.
+  server_dns_save: Save and show records
+  server_dns_saved: Nameserver settings saved
+  zone_records_title: DNS records for this zone
+  zone_records_help: 'Everything under %zone% is answered by this server — including MX, TXT (SPF/DKIM/DMARC), CNAME and fixed A/AAAA. Relative names: mail → mail.%zone%.'
+  zone_records_example: 'Mailcow example: name “mail” type TXT with v=spf1 … · name “@” type MX to mail.dyn.example.com · name “_dmarc” type TXT …'
+  zone_records_empty: No static DNS records yet. DynDNS hosts (changing A/AAAA) are created under Hosts.
+  record_name_help: 'Relative to zone %zone%. @ = zone apex. mail = mail.%zone%.'
+  record_priority_help: Only for MX (lower = preferred).
+  record_add: Add record
+  record_created: 'Created %type% record for %fqdn%'
+  record_deleted: DNS record deleted
+  record_confirm_delete: Delete this DNS record?
+  dns_step_open: 'Open DNS / nameserver settings for %parent% at your registrar.'
+  dns_step_create: Create the A (glue) and NS records from the table — Host/Name is the left label only. For a whole domain, the NS row is often under “Nameservers” / “Glue”.
+  dns_step_check: Click “Check DNS” to see which public resolvers already see the new data.
+  dns_host_hint: 'Host/Name is usually only the left label (e.g. ns1 or dd), not the full domain. Some panels want a trailing dot on the NS value.'
+  dns_no_static: Do not create static A/AAAA for your DynDNS hostnames at the registrar — this server answers those after updates.
+  dns_check_btn: Check DNS
+  dns_check_details: Per-resolver details
+  dns_check_ok: All required DNS records look correct
+  dns_check_fail: At least one DNS record is missing or wrong — see the table
+  dns_check_skip: Cannot check yet — set Nameserver hostname (and Public DNS IPv4 for the glue check) under Settings → DNS
+  edit: Edit domain
+  confirm_delete: Delete this domain and all of its hosts?
+  no_hosts: No hosts under this domain yet. Create one under
+
+host:
+  lede: Concrete hostnames that hold the current IPv4 / IPv6 addresses.
+  update_url: Update URL
+  update_url_help: Compatible with common DynDNS clients. Authenticate with your profile token.
+  update_url_profile: Your personal token and a ready-made example live under Profile.
+  create: Create host
+  create_btn: Create host
+  need_domain: Create a domain pattern first —
+  hostname_help: Must match the selected domain pattern.
+  list: Hosts
+  empty: No hosts yet.
+  created: 'Host %hostname% created'
+  deleted: Host deleted
+  confirm_delete: Delete this host?
+  dns_check: Check DNS
+  dns_status_title: DNS propagation
+  dns_status_lede: What public resolvers currently return for this hostname, compared to the IPs stored here.
+  dns_expected: Expected
+  dns_no_resolvers: No check resolvers configured. An admin can set them under Settings → DNS.
+  dns_recheck: Check again
+
+profile:
+  lede: Account settings, update token and two-factor authentication.
+  account: Account
+  display_name: Display name
+  password_ph: Leave blank to keep current password
+  password_help: Minimum 8 characters when changing.
+  update_creds: DynDNS credentials
+  token_help: Prefer the update token over your account password in routers and scripts.
+  update_token: Update token
+  regen_token: Regenerate token
+  token_confirm: Regenerate token? Existing clients must be updated.
+  token_regenerated: Update token regenerated
+  saved: Profile saved
+  2fa: Two-factor authentication (TOTP)
+  2fa_help: Use an app such as Aegis, 1Password or Google Authenticator.
+  2fa_on: Enabled
+  2fa_enable: Enable 2FA
+  2fa_disable: Disable 2FA
+  2fa_confirm: Confirm & enable
+  2fa_scan: Scan this QR code, then enter a code to confirm.
+  2fa_enabled: Two-factor authentication enabled
+  2fa_disabled: Two-factor authentication disabled
+
+user:
+  lede: Create, edit and disable accounts. Admins can manage everyone.
+  create: Create user
+  create_btn: Create user
+  list: All users
+  role: Role
+  created: User created
+  updated: User updated
+  deleted: User deleted
+  confirm_delete: Delete this user permanently?
+  unlock_hint: Saving also clears login lockouts for this account.
+
+settings:
+  lede: Runtime configuration stored in the database. Environment variables still apply for bootstrapping.
+  saved: Settings saved
+  group_app: Application
+  group_dns: DNS
+  group_mail: Mail
+  group_security: Security
+  test_mail: Send test e-mail
+  test_mail_help: Uses the mail settings above (save them first if you just changed the DSN).
+  test_mail_save_hint: Save settings before testing if you changed SMTP values
+  send_test: Send test
+  mail_test_ok: Test e-mail sent
+  edit_templates: Edit e-mail templates
+
+settings_fields:
+  app_name: Application name
+  app_name_help: Shown in the UI header, page titles and as the 2FA issuer name.
+  default_locale: Default language
+  default_locale_help: Used for guests and new users when no language is chosen yet.
+  dns_ttl: DNS TTL (seconds)
+  dns_ttl_help: Time-to-live in authoritative A/AAAA answers. Lower = faster updates, more query load.
+  nameserver: Nameserver hostname
+  nameserver_help: FQDN of this DNS service. NS target for allowed zones.
+  public_ip: Public DNS IPv4
+  public_ip_help: Public IPv4 that receives UDP/TCP 53. Used as glue A when the NS name is in-bailiwick.
+  public_ipv6: Public DNS IPv6
+  public_ipv6_help: Optional public IPv6 for glue AAAA when the NS name is in-bailiwick.
+  check_resolvers: DNS check resolvers
+  check_resolvers_help: One IPv4/IPv6 per line (e.g. 8.8.8.8). Used by “Check DNS” on domain and host pages.
+  trust_forwarded: Trust X-Forwarded-For
+  trust_forwarded_help: Only enable behind a trusted reverse proxy. Otherwise clients can spoof their IP. Requires trusted proxies below.
+  trusted_proxies: Trusted proxy IPs
+  trusted_proxies_help: One IP or CIDR per line (the address of your reverse proxy). X-Forwarded-For is ignored unless the direct peer matches.
+  mail_enabled: Enable mail
+  mail_enabled_help: Required for password-reset e-mails. Keep disabled until SMTP works.
+  mail_dsn: Mailer DSN
+  mail_dsn_help: 'e.g. smtp://user:pass@smtp.example.com:587 or smtps://… for implicit TLS'
+  mail_from: From address
+  mail_from_help: Envelope sender. Must be allowed by your SMTP provider.
+  mail_from_name: From name
+  mail_from_name_help: Display name next to the From address.
+  max_login: Max login attempts
+  max_login_help: Failed passwords before the account is temporarily locked.
+  lockout: Lockout duration (seconds)
+  lockout_help: How long a locked account stays locked (default 900 = 15 minutes).
+
+mail_templates:
+  lede: Plain-text templates for outbound mail. Placeholders are replaced when sending.
+  placeholders: Available placeholders
+  subject: Subject
+  body: Body
+  saved: E-mail templates saved
+  label_password_reset: Password reset
+  label_test: Test e-mail
+  ph_app_name: Application name from Settings (also used as sender display name fallback)
+  ph_email: Recipient e-mail address of the user
+  ph_reset_url: One-time link to set a new password (only in password-reset mails)
+  ph_ttl_seconds: How many seconds the reset link stays valid (number)
+
+translations:
+  lede: Upload YAML catalogues to override bundled strings or add a language. Changes apply immediately — no restart needed.
+  upload: Upload / replace catalogue
+  upload_help: Start from a downloaded en or de file. Overrides are stored in the data volume.
+  locale: Locale code
+  locale_help: e.g. de, en, fr — lowercase
+  file: YAML file
+  paste: Or paste YAML
+  paste_help: Used if no file is selected
+  save: Save catalogue
+  list: Installed catalogues
+  source: Source
+  download: Download
+  confirm_delete: Remove the uploaded override and fall back to the bundled file?
+  uploaded: 'Catalogue for %locale% saved and loaded'
+  deleted: 'Override for %locale% removed; bundled catalogue restored'
+
+docs:
+  lede: Operator and user guides, DNS steps, clients, translations.
+  getting_started: Getting started
+  for_operators: For operators
+  for_users: For users
+  update_clients: Update clients
+  dns_setup: DNS setup
+  translations: Translations
+  configuration: Configuration reference
+
+action:
+  save: Save
+  delete: Delete
+  edit: Edit
+  open: Open
+  back: Back
+
+status:
+  active: Active
+  disabled: Disabled
+
+table:
+  time: Time
+  hostname: Hostname
+  status: Status
+  detail: Detail
+  owner: Owner
+  last_update: Last update
+  updates: Updates
+
+dns:
+  type: Type
+  name: Name
+  host: Host / Name
+  value: Value
+  priority: Priority
+  where: Where to create
+  note: Note
+  status: Status
+  resolver: Resolver
+  seen: Seen
+  status_ok: OK
+  status_partial: Partial
+  status_mismatch: Wrong value
+  status_missing: Missing
+  status_error: Error
+  status_fail: Not OK
+  status_unchecked: Not checked
+  status_need_ip: Set public IP in Settings

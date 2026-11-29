@@ -1,0 +1,89 @@
+# =============================================================================
+# DynDNS Server — Docker Compose
+# Start:  docker compose up -d --build
+# Logs:   docker compose logs -f
+# Stop:   docker compose down
+#
+# TLS/SSL bewusst nicht hier: stelle einen Reverse-Proxy davor
+# (z. B. Nginx Proxy Manager, Traefik, Caddy) und leite auf HTTP_PORT weiter.
+# =============================================================================
+
+services:
+  dyndns:
+    build: .
+    container_name: dyndns-server
+    restart: unless-stopped
+
+    ports:
+      # Web-UI + DynDNS-Update-API (/nic/update, /login, …)
+      # Host-Port links ist konfigurierbar über HTTP_PUBLISH_PORT in .env
+      - "${HTTP_PUBLISH_PORT:-8080}:8080"
+
+      # Authoritativer DNS-Server (A/AAAA aus der Datenbank)
+      # Default 53: öffentliche Resolver/NS-Delegation sprechen nur Port 53 an.
+      # Anderer Host-Port (z. B. 1053) nur zum lokalen Testen mit dig -p … —
+      # für echtes DynDNS im Internet muss es 53 bleiben (Firewall/NAT beachten).
+      - "${DNS_PUBLISH_PORT:-53}:53/udp"
+      - "${DNS_PUBLISH_PORT:-53}:53/tcp"
+
+    environment:
+      # --- Anwendung ---
+      # production | development
+      APP_ENV: ${APP_ENV:-production}
+
+      # Öffentliche Basis-URL (E-Mails, Update-URL-Hinweise in der UI).
+      # Hinter NPM z. B. https://dyndns.example.com — OHNE trailing slash.
+      APP_URL: ${APP_URL:-http://localhost:8080}
+
+      # Geheimnis für Cookie-/Token-Ableitungen. In Produktion zwingend ändern!
+      APP_SECRET: ${APP_SECRET:-change-me-to-a-long-random-string}
+
+      # --- HTTP-Server (im Container) ---
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 8080
+
+      # --- DNS-Server (im Container) ---
+      DNS_HOST: 0.0.0.0
+      DNS_PORT: 53
+
+      # SQLite-Datei (persistiert über Volume dyndns_data)
+      DB_PATH: /app/data/dyndns.sqlite
+
+      # Standard-UI-Sprache: en | de  (weitere Locales siehe resources/translations/)
+      DEFAULT_LOCALE: ${DEFAULT_LOCALE:-en}
+
+      # Admin: angelegt wenn users leer; ADMIN_PASSWORD setzt/aktualisiert das Login von ADMIN_EMAIL bei jedem Start.
+      # ADMIN_PASSWORD = bcrypt-Hash (kein Klartext). Leer → kein Sync, Bootstrap nutzt Default-Hash.
+      # In .env jedes $ als $$ escapen, z. B. $$2a$$12$$…. Hash erzeugen:
+      #   php -r 'echo password_hash("secret", PASSWORD_BCRYPT, ["cost"=>12]), PHP_EOL;'
+      #   oder https://bcrypt-generator.com (cost 12)
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Labs only: allow bootstrap with default “changeme” hash (never in real production)
+      ALLOW_DEFAULT_ADMIN: ${ALLOW_DEFAULT_ADMIN:-0}
+
+      # Force Secure cookies (1) even if APP_URL is http — use when TLS terminates at the proxy
+      SECURE_COOKIES: ${SECURE_COOKIES:-}
+
+      # Log-Level für stdout (docker compose logs): debug|info|warning|error
+      # Entwicklung: debug — Produktion: info oder warning
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+      # Zeitzone der Container-Uhr (Timestamps in Logs/DB)
+      TZ: ${TZ:-UTC}
+
+    volumes:
+      # Persistente Daten: SQLite-DB, ggf. Uploads/Cache-unabhängig
+      - dyndns_data:/app/data
+
+    # Alle App-Logs gehen nach stdout/stderr → einsehbar mit:
+    #   docker compose logs -f dyndns
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  # Benanntes Volume: überlebt container recreate / image rebuild
+  dyndns_data:

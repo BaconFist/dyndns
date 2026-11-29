@@ -1,0 +1,16 @@
+/vendor/
+/data/*.sqlite
+/data/*.sqlite-*
+/var/cache/*
+!/var/cache/.gitkeep
+/var/cache/pending-login/
+/frontend/node_modules/
+/public/ui/assets/
+/public/ui/index.html
+.env
+composer.lock
+*.log
+.idea/
+.vscode/
+.DS_Store
+

@@ -1,0 +1,8 @@
+.git
+data
+var/cache
+vendor
+frontend/node_modules
+public/ui/assets
+.env
+*.log

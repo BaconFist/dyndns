@@ -1,0 +1,286 @@
+nav:
+  dashboard: Übersicht
+  domains: Domains
+  hosts: Hosts
+  profile: Profil
+  users: Benutzer
+  settings: Einstellungen
+  mail_templates: E-Mail-Vorlagen
+  translations: Übersetzungen
+  docs: Dokumentation
+  logout: Abmelden
+  language: Sprache
+
+auth:
+  login_title: Anmelden
+  login_lede: Verwalte Domains, Hosts und Update-Zugangsdaten.
+  totp_title: Zwei-Faktor-Authentifizierung
+  totp_lede: Gib den 6-stelligen Code aus deiner Authenticator-App ein.
+  totp_code: Authentifizierungscode
+  totp_invalid: Ungültiger Code — bitte erneut versuchen
+  email: E-Mail
+  password: Passwort
+  new_password: Neues Passwort
+  sign_in: Anmelden
+  forgot_link: Passwort vergessen?
+  forgot_title: Passwort zurücksetzen
+  forgot_lede: Wenn Mail konfiguriert ist und das Konto existiert, erhältst du einen Link per E-Mail.
+  forgot_sent: Falls das Konto existiert und Mail funktioniert, wurde ein Link gesendet.
+  send_reset: Link senden
+  back_login: Zurück zur Anmeldung
+  reset_title: Neues Passwort wählen
+  reset_lede: Mindestens 8 Zeichen — lieber eine Passphrase.
+  save_password: Passwort speichern
+  reset_ok: Passwort aktualisiert. Du kannst dich jetzt anmelden.
+
+error:
+  help: hilfe
+
+dashboard:
+  lede: Live-Überblick über Updates, Host-Zustand und letzte Aktivität.
+  domains: Domains
+  hosts: Hosts
+  updates_24h: Updates (24h)
+  errors_24h: Fehler (24h)
+  users: Benutzer
+  recent: Letzte Updates
+  recent_help: Enthält auch fehlgeschlagene Versuche (z. B. falsches Token). Dabei entsteht kein Host.
+  no_updates: Noch keine Updates erfasst.
+  stale: Veraltete Hosts
+  stale_help: Registrierte Hosts ohne erfolgreiches Update in den letzten 7 Tagen.
+  no_stale: Alle registrierten Hosts wirken aktuell.
+  no_hosts_yet: Noch keine Hosts registriert — Domain/Host anlegen oder ein erfolgreiches Update senden.
+  never: nie
+  chart_title: Updates pro Tag (14 Tage)
+
+domain:
+  lede: Patterns legen fest, welche Hostnamen Clients anlegen und aktualisieren dürfen.
+  create: Domain anlegen
+  create_help: '*.example.com für alle Subdomains, oder eine exakte FQDN für einen einzelnen Host.'
+  pattern: Pattern
+  pattern_help: 'Beispiele — *.example.com · *.dd.example.com · vpn.example.com'
+  description: Beschreibung
+  description_ph: Optionale Notiz
+  create_btn: Domain erstellen
+  list: Deine Domains
+  empty: Noch keine Domains. Lege zuerst ein Wildcard-Pattern an.
+  hosts: Hosts
+  created: 'Domain %pattern% erstellt'
+  updated: Domain gespeichert
+  deleted: Domain gelöscht
+  detail_lede: Zuerst die Zone an diesen Server delegieren, danach hier MX/TXT/SPF/DMARC und DynDNS-Hosts verwalten.
+  delegation_title: Delegation beim Registrar
+  dns_records: Erforderliche DNS-Einträge
+  dns_records_intro: 'Beim Registrar für %parent% genau diese zwei Einträge anlegen, damit %zone% von diesem DynDNS-Server bedient wird.'
+  dns_need_ns: Dieser DynDNS-Server hat noch keinen eigenen DNS-Namen
+  dns_need_ns_help: Ein Admin muss Nameserver-Hostname und öffentliche IPv4 setzen.
+  dns_need_ns_plain: Damit die Welt weiß, wohin DNS-Anfragen für diese Zone gehen, braucht dieser Server einen Hostnamen (z. B. ns1.example.com) und die öffentliche IPv4, auf der Port 53 erreichbar ist.
+  nameserver_plain_help: Unter diesem Namen erreichst du diesen DynDNS-DNS-Server (nicht deine Mail-Domain).
+  public_ip_plain_help: Öffentliche IPv4 dieses Servers / Docker-Hosts mit Port 53.
+  server_dns_save: Speichern und Einträge anzeigen
+  server_dns_saved: Nameserver-Einstellungen gespeichert
+  zone_records_title: DNS-Einträge dieser Zone
+  zone_records_help: 'Alles unter %zone% beantwortet dieser Server — inkl. MX, TXT (SPF/DKIM/DMARC), CNAME und fester A/AAAA. Relative Namen: mail → mail.%zone%.'
+  zone_records_example: 'Beispiel Mailcow: Name „mail“ Typ TXT mit v=spf1 … · Name „@“ Typ MX auf mail.dyn.example.com · Name „_dmarc“ Typ TXT …'
+  zone_records_empty: Noch keine festen DNS-Einträge. DynDNS-Hosts (wechselnde A/AAAA) legst du unter Hosts an.
+  record_name_help: 'Relativ zur Zone %zone%. @ = Apex der Zone. mail = mail.%zone%.'
+  record_priority_help: Nur für MX relevant (niedriger = bevorzugt).
+  record_add: Eintrag anlegen
+  record_created: 'Eintrag %type% für %fqdn% angelegt'
+  record_deleted: DNS-Eintrag gelöscht
+  record_confirm_delete: Diesen DNS-Eintrag löschen?
+  dns_step_open: 'Beim Registrar DNS-/Nameserver-Einstellungen für %parent% öffnen.'
+  dns_step_create: Die A- (Glue) und NS-Einträge aus der Tabelle anlegen — Host/Name ist nur das linke Label. Bei einer ganzen Domain oft unter „Nameserver“ / „Glue“.
+  dns_step_check: Auf „DNS prüfen“ klicken — dann siehst du, welche öffentlichen Resolver die neuen Daten schon haben.
+  dns_host_hint: 'Host/Name ist meist nur das linke Label (z. B. ns1 oder dd), nicht die volle Domain. Manche Panels wollen beim NS-Wert einen Punkt am Ende.'
+  dns_no_static: Keine festen A/AAAA für deine DynDNS-Hostnamen beim Registrar anlegen — die beantwortet dieser Server nach Updates.
+  dns_check_btn: DNS prüfen
+  dns_check_details: Details pro Resolver
+  dns_check_ok: Alle erforderlichen DNS-Einträge sehen korrekt aus
+  dns_check_fail: Mindestens ein DNS-Eintrag fehlt oder stimmt nicht — siehe Tabelle
+  dns_check_skip: Prüfung noch nicht möglich — unter Einstellungen → DNS Nameserver-Hostname (und öffentliche IPv4 für den Glue-Check) setzen
+  edit: Domain bearbeiten
+  confirm_delete: Diese Domain und alle zugehörigen Hosts löschen?
+  no_hosts: Noch keine Hosts unter dieser Domain. Anlegen unter
+
+host:
+  lede: Konkrete Hostnamen mit aktueller IPv4- / IPv6-Adresse.
+  update_url: Update-URL
+  update_url_help: Kompatibel mit gängigen DynDNS-Clients. Authentifizierung über das Profil-Token.
+  update_url_profile: Token und fertiges Beispiel findest du unter Profil.
+  create: Host anlegen
+  create_btn: Host erstellen
+  need_domain: Zuerst ein Domain-Pattern anlegen —
+  hostname_help: Muss zum gewählten Domain-Pattern passen.
+  list: Hosts
+  empty: Noch keine Hosts.
+  created: 'Host %hostname% erstellt'
+  deleted: Host gelöscht
+  confirm_delete: Diesen Host löschen?
+  dns_check: DNS prüfen
+  dns_status_title: DNS-Propagation
+  dns_status_lede: Was öffentliche Resolver aktuell für diesen Hostnamen liefern, verglichen mit den hier gespeicherten IPs.
+  dns_expected: Erwartet
+  dns_no_resolvers: Keine Prüf-Resolver konfiguriert. Ein Admin kann sie unter Einstellungen → DNS setzen.
+  dns_recheck: Erneut prüfen
+
+profile:
+  lede: Konto, Update-Token und Zwei-Faktor-Authentifizierung.
+  account: Konto
+  display_name: Anzeigename
+  password_ph: Leer lassen, um das aktuelle Passwort zu behalten
+  password_help: Beim Ändern mindestens 8 Zeichen.
+  update_creds: DynDNS-Zugangsdaten
+  token_help: In Routern und Skripten lieber das Update-Token statt des Kontopassworts verwenden.
+  update_token: Update-Token
+  regen_token: Token neu erzeugen
+  token_confirm: Token neu erzeugen? Bestehende Clients müssen angepasst werden.
+  token_regenerated: Update-Token neu erzeugt
+  saved: Profil gespeichert
+  2fa: Zwei-Faktor-Authentifizierung (TOTP)
+  2fa_help: Nutze z. B. Aegis, 1Password oder Google Authenticator.
+  2fa_on: Aktiv
+  2fa_enable: 2FA aktivieren
+  2fa_disable: 2FA deaktivieren
+  2fa_confirm: Bestätigen & aktivieren
+  2fa_scan: QR-Code scannen und zur Bestätigung einen Code eingeben.
+  2fa_enabled: Zwei-Faktor-Authentifizierung aktiviert
+  2fa_disabled: Zwei-Faktor-Authentifizierung deaktiviert
+
+user:
+  lede: Benutzer anlegen, bearbeiten und deaktivieren. Admins verwalten alle Konten.
+  create: Benutzer anlegen
+  create_btn: Benutzer erstellen
+  list: Alle Benutzer
+  role: Rolle
+  created: Benutzer erstellt
+  updated: Benutzer aktualisiert
+  deleted: Benutzer gelöscht
+  confirm_delete: Diesen Benutzer dauerhaft löschen?
+  unlock_hint: Speichern hebt auch Login-Sperren für dieses Konto auf.
+
+settings:
+  lede: Laufzeitkonfiguration in der Datenbank. Umgebungsvariablen gelten weiterhin für den Start.
+  saved: Einstellungen gespeichert
+  group_app: Anwendung
+  group_dns: DNS
+  group_mail: Mail
+  group_security: Sicherheit
+  test_mail: Test-E-Mail senden
+  test_mail_help: Nutzt die Mail-Einstellungen oben (zuerst speichern, wenn du die DSN gerade geändert hast).
+  test_mail_save_hint: Einstellungen speichern, bevor du testest, wenn SMTP-Werte neu sind
+  send_test: Test senden
+  mail_test_ok: Test-E-Mail gesendet
+  edit_templates: E-Mail-Vorlagen bearbeiten
+
+settings_fields:
+  app_name: Anwendungsname
+  app_name_help: In UI-Kopfzeile, Seitentiteln und als 2FA-Issuer.
+  default_locale: Standardsprache
+  default_locale_help: Für Gäste und neue Benutzer, wenn noch keine Sprache gewählt ist.
+  dns_ttl: DNS-TTL (Sekunden)
+  dns_ttl_help: TTL in authoritativen A/AAAA-Antworten. Niedriger = schnellere Updates, mehr Last.
+  nameserver: Nameserver-Hostname
+  nameserver_help: FQDN dieses DNS-Dienstes. NS-Ziel für erlaubte Zonen.
+  public_ip: Öffentliche DNS-IPv4
+  public_ip_help: Öffentliche IPv4 mit UDP/TCP 53. Glue-A, wenn der NS-Name in der Parent-Zone liegt.
+  public_ipv6: Öffentliche DNS-IPv6
+  public_ipv6_help: Optional öffentliche IPv6 für Glue-AAAA, wenn der NS-Name in der Parent-Zone liegt.
+  check_resolvers: DNS-Prüf-Resolver
+  check_resolvers_help: Eine IPv4/IPv6 pro Zeile (z. B. 8.8.8.8). Für „DNS prüfen“ auf Domain- und Host-Seiten.
+  trust_forwarded: X-Forwarded-For vertrauen
+  trust_forwarded_help: Nur hinter einem vertrauenswürdigen Reverse-Proxy aktivieren. Sonst können Clients ihre IP spoofen. Erfordert die Proxy-Liste unten.
+  trusted_proxies: Vertrauenswürdige Proxy-IPs
+  trusted_proxies_help: Eine IP oder CIDR pro Zeile (Adresse deines Reverse-Proxys). X-Forwarded-For wird ignoriert, wenn der direkte Peer nicht passt.
+  mail_enabled: Mail aktivieren
+  mail_enabled_help: Nötig für Passwort-Reset. Aus lassen, bis SMTP funktioniert.
+  mail_dsn: Mailer-DSN
+  mail_dsn_help: 'z. B. smtp://user:pass@smtp.example.com:587 oder smtps://… für TLS'
+  mail_from: From-Adresse
+  mail_from_help: Absenderadresse. Muss vom SMTP-Anbieter erlaubt sein.
+  mail_from_name: From-Name
+  mail_from_name_help: Anzeigename neben der From-Adresse.
+  max_login: Max. Login-Versuche
+  max_login_help: Fehlversuche bis zur vorübergehenden Sperre.
+  lockout: Sperrdauer (Sekunden)
+  lockout_help: Wie lange ein Konto gesperrt bleibt (Standard 900 = 15 Minuten).
+
+mail_templates:
+  lede: Klartext-Vorlagen für ausgehende Mails. Platzhalter werden beim Senden ersetzt.
+  placeholders: Verfügbare Platzhalter
+  subject: Betreff
+  body: Text
+  saved: E-Mail-Vorlagen gespeichert
+  label_password_reset: Passwort zurücksetzen
+  label_test: Test-E-Mail
+  ph_app_name: Anwendungsname aus den Einstellungen (auch Fallback für den Absender-Anzeigenamen)
+  ph_email: E-Mail-Adresse des Empfängers
+  ph_reset_url: Einmal-Link zum Setzen eines neuen Passworts (nur in Passwort-Reset-Mails)
+  ph_ttl_seconds: Gültigkeit des Reset-Links in Sekunden (Zahl)
+
+translations:
+  lede: YAML-Kataloge hochladen, um Texte zu überschreiben oder eine Sprache hinzuzufügen. Änderungen gelten sofort — kein Neustart nötig.
+  upload: Katalog hochladen / ersetzen
+  upload_help: Am besten von en/de herunterladen und bearbeiten. Overrides liegen im Daten-Volume.
+  locale: Locale-Code
+  locale_help: z. B. de, en, fr — kleingeschrieben
+  file: YAML-Datei
+  paste: Oder YAML einfügen
+  paste_help: Wird genutzt, wenn keine Datei gewählt ist
+  save: Katalog speichern
+  list: Installierte Kataloge
+  source: Quelle
+  download: Download
+  confirm_delete: Upload-Override entfernen und auf die mitgelieferte Datei zurückfallen?
+  uploaded: 'Katalog für %locale% gespeichert und geladen'
+  deleted: 'Override für %locale% entfernt; mitgelieferter Katalog wieder aktiv'
+
+docs:
+  lede: Anleitungen für Betreiber und Nutzer, DNS-Schritte, Clients, Übersetzungen.
+  getting_started: Erste Schritte
+  for_operators: Für Betreiber
+  for_users: Für Nutzer
+  update_clients: Update-Clients
+  dns_setup: DNS-Einrichtung
+  translations: Übersetzungen
+  configuration: Konfigurationsreferenz
+
+action:
+  save: Speichern
+  delete: Löschen
+  edit: Bearbeiten
+  open: Öffnen
+  back: Zurück
+
+status:
+  active: Aktiv
+  disabled: Deaktiviert
+
+table:
+  time: Zeit
+  hostname: Hostname
+  status: Status
+  detail: Detail
+  owner: Besitzer
+  last_update: Letztes Update
+  updates: Updates
+
+dns:
+  type: Typ
+  name: Name
+  host: Host / Name
+  value: Wert
+  priority: Priorität
+  where: Wo anlegen
+  note: Hinweis
+  status: Status
+  resolver: Resolver
+  seen: Gesehen
+  status_ok: OK
+  status_partial: Teilweise
+  status_mismatch: Falscher Wert
+  status_missing: Fehlt
+  status_error: Fehler
+  status_fail: Nicht OK
+  status_unchecked: Nicht geprüft
+  status_need_ip: Öffentliche IP in Einstellungen setzen
